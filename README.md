@@ -88,9 +88,11 @@ Source: HALOFLUX by Ryder191 - https://github.com/Ryder191/haloflux
 
 **修改版设计与维护 · Maintainer**　[Meteora1015](https://github.com/Meteora1015)
 
-**AI 开发协助 · AI-assisted development**　OpenAI Codex 协助开发本机采集器、上下文分析和音频响应功能，并参与渲染优化与测试。
+**AI 开发协助 · AI-assisted development**　[OpenAI Codex](https://github.com/codex)
 
-OpenAI Codex assisted with the local collector, context analysis, audio reactivity, rendering optimizations and testing.
+Codex 协助开发本机采集器、上下文分析和音频响应功能，并参与渲染优化与测试。
+
+Codex assisted with the local collector, context analysis, audio reactivity, rendering optimizations and testing.
 
 基于 [HALOFLUX 源码版本](https://github.com/Ryder191/haloflux/tree/6faf97614b1f5c5fc425c27b75f4a0278c8bce2c) 修改。新增本机监控、上下文估算、终端时间轴、节拍响应、缩放和渲染优化。修改版与原作者、OpenAI 及 Wallpaper Engine 均无官方关联。
 
