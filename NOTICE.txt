@@ -1,0 +1,31 @@
+基于 HALOFLUX 修改的非官方版本。提供 Codex 本机用量、脱敏终端操作、硬件监控、音频响应和 4K 界面缩放。实时数据需另行运行本地采集器，未连接时仅显示光环及离线提示。按 C 调参，M 切换音乐，T 切换主题。
+Modified from HALOFLUX. Local monitor required for live statistics. Noncommercial use only.
+
+Original work: HALOFLUX by Ryder191 (RYDER CODE / Ms MAIKEBAIs CAT)
+Source: https://github.com/Ryder191/haloflux
+License: PolyForm Noncommercial 1.0.0. Noncommercial use only; any commercial use or monetization is strictly prohibited.
+If you republish this wallpaper (e.g. on the Steam Workshop), you must keep these lines in the description, must not present it as your own, and must not make any profit from it. See LICENSE.
+
+原作：HALOFLUX，作者 Ryder191（RYDER CODE / Ms MAIKEBAIs CAT）
+来源：https://github.com/Ryder191/haloflux
+仅限非商业用途，严禁任何商业用途和盈利。转发到创意工坊等平台必须在简介中保留本段，不得冒充原创，不得以任何形式盈利，详见 LICENSE。
+
+  HALOFLUX - Copyright (c) 2026 Ryder191 (RYDER CODE / Ms MAIKEBAIs CAT). All rights reserved.
+
+  Source code and audiovisual design are original works protected by copyright.
+  Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
+  Noncommercial use only. ANY COMMERCIAL USE IS STRICTLY PROHIBITED.
+  Keep this notice and credit "HALOFLUX by Ryder191" when sharing or remixing.
+  Republishing on the Steam Workshop or other wallpaper platforms: credit the author
+  (Ryder191 / RYDER CODE / Ms MAIKEBAIs CAT) and the source repository (Ryder191/haloflux
+  on GitHub) in the item description; no monetization of any kind. See LICENSE.
+
+  源代码与视觉设计均为原创作品，受著作权保护。按 PolyForm Noncommercial 1.0.0 授权。
+  仅限非商业用途，严格禁止任何商业用途。转载或二创须保留本声明并注明出处。
+  转发到 Steam 创意工坊等壁纸平台：须在简介中注明作者和来源仓库（GitHub 上的 Ryder191/haloflux），
+  严禁任何形式的盈利，详见 LICENSE。
+
+Required Notice: Copyright (c) 2026 Ryder191 (RYDER CODE / Ms MAIKEBAIs CAT) - https://github.com/Ryder191/haloflux
+Required Notice: Noncommercial use only. Any commercial use is strictly prohibited. No commercial licenses are offered.
+Source revision 6faf97614b1f5c5fc425c27b75f4a0278c8bce2c
+Music: Synthwave 421k by The Cynic Project / cynicmusic (CC0).

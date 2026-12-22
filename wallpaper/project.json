@@ -1,0 +1,189 @@
+{
+  "contentrating": "Everyone",
+  "description": "基于 HALOFLUX 修改的非官方版本，仅供免费、非商业使用。\nOriginal work: HALOFLUX by Ryder191 (RYDER CODE / Ms MAIKEBAIs CAT)\nSource: https://github.com/Ryder191/haloflux\n\n光环随音乐脉动，单独亮线跟随低频节拍。右上角可调跟拍延迟、音量和渲染频率，壁纸属性支持 100%–250% 界面缩放。\n\n订阅后即可使用光环和音乐。实时数据需另行启动 Windows 本机采集器，未启动时显示离线，可在属性中隐藏面板。预览使用模拟数据。\n采集器源码和安装说明 https://github.com/Meteora1015/HaloFluxCodex\n\n采集器在本机分析 Codex 日志、终端命令和硬件计数，通过 127.0.0.1 提供统计与操作标签。仅在可信电脑上启用。上下文分类为估算，截图或录屏前请检查显示内容。\n\nModified from HALOFLUX. This unofficial edition works without the optional Windows collector. Live statistics require the collector linked above. Preview data is simulated. Noncommercial use only.\n\nLicense: PolyForm Noncommercial 1.0.0. Noncommercial use only; any commercial use or monetization is strictly prohibited.\nIf you republish this wallpaper (e.g. on the Steam Workshop), you must keep these lines in the description, must not present it as your own, and must not make any profit from it. See LICENSE.\n\n原作：HALOFLUX，作者 Ryder191（RYDER CODE / Ms MAIKEBAIs CAT）\n来源：https://github.com/Ryder191/haloflux\n仅限非商业用途，严禁任何商业用途和盈利。转发到创意工坊等平台必须在简介中保留本段，不得冒充原创，不得以任何形式盈利，详见 LICENSE。",
+  "file": "index.html",
+  "general": {
+    "properties": {
+      "beamglow": {
+        "fraction": true,
+        "index": 6,
+        "max": 6,
+        "min": 0,
+        "order": 106,
+        "precision": 1,
+        "step": 0.1,
+        "text": "光束辉光",
+        "type": "slider",
+        "value": 2.6
+      },
+      "camera": {
+        "index": 3,
+        "order": 103,
+        "text": "自动运镜",
+        "type": "bool",
+        "value": true
+      },
+      "camzoom": {
+        "fraction": true,
+        "index": 4,
+        "max": 2,
+        "min": 0,
+        "order": 104,
+        "precision": 2,
+        "step": 0.05,
+        "text": "运镜幅度",
+        "type": "slider",
+        "value": 1
+      },
+      "glow": {
+        "fraction": true,
+        "index": 5,
+        "max": 1.5,
+        "min": 0,
+        "order": 105,
+        "precision": 2,
+        "step": 0.05,
+        "text": "柔光强度",
+        "type": "slider",
+        "value": 1.1
+      },
+      "music": {
+        "index": 9,
+        "order": 109,
+        "text": "背景音乐",
+        "type": "bool",
+        "value": true
+      },
+      "preset": {
+        "index": 0,
+        "options": [
+          {
+            "label": "我的默认（高密度光束）",
+            "value": "MINE"
+          },
+          {
+            "label": "预设 A 暗底窄网线",
+            "value": "A"
+          },
+          {
+            "label": "预设 B 亮线均衡",
+            "value": "B"
+          }
+        ],
+        "order": 100,
+        "text": "视觉预设",
+        "type": "combo",
+        "value": "MINE"
+      },
+      "ringspeed": {
+        "fraction": true,
+        "index": 2,
+        "max": 3,
+        "min": 0,
+        "order": 102,
+        "precision": 2,
+        "step": 0.05,
+        "text": "圆环转速",
+        "type": "slider",
+        "value": 0.6
+      },
+      "scanlines": {
+        "index": 7,
+        "order": 107,
+        "text": "扫描线质感",
+        "type": "bool",
+        "value": true
+      },
+      "schemecolor": {
+        "order": 0,
+        "text": "ui_browse_properties_scheme_color",
+        "type": "color",
+        "value": "0 0 0"
+      },
+      "showui": {
+        "index": 8,
+        "order": 108,
+        "text": "显示界面面板（关闭=只留光环）",
+        "type": "bool",
+        "value": true
+      },
+      "tempo": {
+        "fraction": true,
+        "index": 1,
+        "max": 2.5,
+        "min": 0.4,
+        "order": 101,
+        "precision": 2,
+        "step": 0.05,
+        "text": "节拍速度",
+        "type": "slider",
+        "value": 0.6
+      },
+      "volume": {
+        "index": 10,
+        "max": 100,
+        "min": 0,
+        "order": 110,
+        "step": 1,
+        "text": "音乐音量",
+        "type": "slider",
+        "value": 55
+      },
+      "apiport": {
+        "index": 11,
+        "order": 113,
+        "text": "本机采集端口",
+        "type": "text",
+        "value": "8791"
+      },
+      "daytheme": {
+        "index": 12,
+        "order": 114,
+        "text": "浅色主题",
+        "type": "bool",
+        "value": false
+      },
+      "uiscale": {
+        "index": 13,
+        "order": 1,
+        "text": "界面缩放（%）",
+        "type": "slider",
+        "value": 175,
+        "min": 100,
+        "max": 250,
+        "step": 1,
+        "precision": 0,
+        "fraction": false
+      },
+      "audioreactive": {
+        "index": 14,
+        "order": 111,
+        "text": "音频响应",
+        "type": "bool",
+        "value": true
+      },
+      "audioamount": {
+        "index": 15,
+        "order": 112,
+        "text": "音频响应强度（%）",
+        "type": "slider",
+        "value": 35,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "precision": 0,
+        "fraction": false
+      }
+    },
+    "supportsaudioprocessing": true
+  },
+  "preview": "preview.jpg",
+  "ratingsex": "none",
+  "ratingviolence": "none",
+  "tags": [
+    "Technology"
+  ],
+  "title": "HALOFLUX · CODEX | 音频响应与本机监控 (Modified)",
+  "type": "web",
+  "version": 11
+}

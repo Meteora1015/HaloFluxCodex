@@ -1,0 +1,11 @@
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+*.log
+*.jsonl
+.env
+.env.*
+*.zip
+Thumbs.db
+desktop.ini

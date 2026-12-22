@@ -1,0 +1,153 @@
+<!doctype html>
+<!--
+  HALOFLUX - Copyright (c) 2026 Ryder191 (RYDER CODE / Ms MAIKEBAIs CAT). All rights reserved.
+
+  Source code and audiovisual design are original works protected by copyright.
+  Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
+  Noncommercial use only. ANY COMMERCIAL USE IS STRICTLY PROHIBITED.
+  Keep this notice and credit "HALOFLUX by Ryder191" when sharing or remixing.
+  Republishing on the Steam Workshop or other wallpaper platforms: credit the author
+  (Ryder191 / RYDER CODE / Ms MAIKEBAIs CAT) and the source repository (Ryder191/haloflux
+  on GitHub) in the item description; no monetization of any kind. See LICENSE.
+
+  源代码与视觉设计均为原创作品，受著作权保护。按 PolyForm Noncommercial 1.0.0 授权。
+  仅限非商业用途，严格禁止任何商业用途。转载或二创须保留本声明并注明出处。
+  转发到 Steam 创意工坊等壁纸平台：须在简介中注明作者和来源仓库（GitHub 上的 Ryder191/haloflux），
+  严禁任何形式的盈利，详见 LICENSE。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HALOFLUX · CODEX</title>
+<style>
+:root{
+  --bg:#08090b; --panel:#0e0f12; --line:#25282e; --line2:#3a3e46;
+  --text:#cfd2d8; --dim:#6b6f78; --faint:#3f434a; --white:#f4f5f7;
+  --pink:#f0a6c6; --teal:#98e0cf;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",monospace;overflow:hidden}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh}
+
+/* ---------- header ---------- */
+header{display:grid;grid-template-columns:minmax(240px,1.7fr) repeat(5,minmax(0,1fr));align-items:end;border-bottom:1px solid var(--line);padding:10px 18px 0;background:#0a0b0d}
+.brand h1{white-space:nowrap;margin:0;font-size:21px;font-weight:800;letter-spacing:1.5px;color:var(--white)}
+.brand p{margin:3px 0 9px;font-size:9px;color:var(--dim);letter-spacing:1.2px}
+.kpi{padding:0 10px 9px;position:relative}
+.kpi .k{font-size:9px;color:var(--dim);letter-spacing:1.2px}
+.kpi .v{font-size:14px;font-weight:800;color:var(--white);font-variant-numeric:tabular-nums}
+.kpi .v.pink{color:var(--pink)}
+.kpi .seg{position:absolute;left:10px;right:0;bottom:-1px;height:2px;background:var(--line)}
+.kpi .seg i{display:block;height:100%;background:var(--text);width:0;transition:width 1.2s ease}
+
+/* ---------- stage ---------- */
+.stage{position:relative;min-height:0;overflow:hidden}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),
+             radial-gradient(ellipse at 40% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.ov{position:absolute;font-size:9px;letter-spacing:1px;color:var(--text);pointer-events:none;z-index:2}
+.chk{left:0;top:0;will-change:transform;background:rgba(8,9,11,.85);border:1px solid var(--line2);padding:5px 8px;transition:opacity .4s}
+.chk b{display:block;font-size:8px;color:var(--dim);font-weight:600;margin-bottom:3px}
+.chk span{font-size:12px;color:var(--white);font-weight:600;white-space:nowrap}
+.status{right:16px;bottom:12px;text-align:right}
+.status .big{font-size:11px;color:var(--white);font-weight:800}
+.status .sm{color:var(--dim);font-size:8px;margin-top:2px}
+
+/* ---------- panels ---------- */
+.panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px 12px 12px;border-top:1px solid var(--line);background:#0a0b0d}
+.p{border:1px solid var(--line);background:var(--panel);padding:7px 10px 6px;height:clamp(118px,17vh,168px);display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.p h3{margin:0 0 5px;font-size:9px;font-weight:800;letter-spacing:1.3px;color:var(--white);white-space:nowrap}
+.p .cap{margin-top:auto;font-size:8px;color:var(--dim);padding-top:3px;white-space:nowrap;overflow:hidden}
+.p canvas{width:100%;flex:1;min-height:0;display:block}
+
+.btns{display:flex;gap:4px;margin-top:4px}
+.btns span{flex:1;font-size:8px;border:1px solid var(--line2);padding:1px 5px;color:var(--dim);transition:all .3s}
+.btns span.on{background:#cfd2d8;color:#000;border-color:#cfd2d8}
+</style>
+<link rel="stylesheet" href="codex.css">
+<link rel="stylesheet" href="controls.css">
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><h1>CODEX<span class="cx-state" id="cx-state">连接中</span></h1><p id="subtitle">HALOFLUX / LOCAL</p></div>
+  <div class="kpi"><div class="k">今日词元 · TOTAL</div><div class="v" id="k0">—</div><div class="seg"></div></div>
+  <div class="kpi"><div class="k">今日输出 · OUT</div><div class="v pink" id="k1">—</div><div class="seg"></div></div>
+  <div class="kpi"><div class="k">输入缓存 · HIT</div><div class="v" id="k2">—</div><div class="seg"></div></div>
+  <div class="kpi"><div class="k">输出速率 · 近 60 秒</div><div class="v" id="k3">—</div><div class="seg"></div></div>
+  <div class="kpi"><div class="k">活跃 / 今日会话</div><div class="v" id="k4">—</div><div class="seg"></div></div>
+</header>
+<div class="stage" id="stageWrap">
+  <canvas id="stage" width="1" height="1"></canvas>
+  <audio id="bgmAudio" data-src="audio/sw421k.mp3" loop preload="none" playsinline></audio>
+  <div class="ov chk" id="chk"><b id="chkK">CODEX / LOCAL</b><span id="chkV">正在连接采集器</span></div>
+  <div class="ov status"><div class="big" id="stBig">HALOFLUX</div><div class="sm" id="stSmall">Ryder191 / Modified</div></div>
+  <div class="ov toolbar">
+    <button id="hf-audio" class="hf-audio" title="低频、中频、高频 · 打开声音设置"><span class="bands"><i></i><i></i><i></i></span><strong>音频响应</strong><span id="hf-signal" class="signal">等待声音</span></button>
+    <button id="themeToggle" title="切换明暗主题 (T)">浅色</button>
+    <button id="consoleToggle" title="打开控制台 (C)">CONSOLE</button>
+  </div>
+</div>
+<section class="panels">
+  <div class="p terminal"><h3>TIMELINE <em>/ 终端时间轴</em><span id="spanTime"></span></h3>
+    <div id="feed"></div><div class="cap legend" id="feedNote"></div></div>
+  <div class="p"><h3>TOKEN FLOW <em>/ 词元流</em></h3><canvas id="cAdv"></canvas>
+    <div class="btns" id="advBtns"><span>输出 / 60s</span><span>—</span><span>待机</span></div></div>
+  <div class="p"><h3>USAGE <em>/ 今日用量</em></h3><div id="code"></div></div>
+  <div class="p" id="contextPanel"><h3>CONTEXT <em>/ 上下文分析</em><button id="ctxMore" aria-controls="ctxDialog" aria-expanded="false">工具明细 ↗</button></h3>
+    <canvas id="contextPlot" role="img" aria-label="最近一次请求的输入和分项占整个窗口的比例"></canvas>
+    <div class="cap legend" id="ctxNote"></div></div>
+  <div class="p"><h3>SYSTEM <em>/ 系统监控</em></h3><div id="routes"></div><div class="cap" id="net">—</div></div>
+  <div class="p"><h3>HISTORY <em>/ 60 秒趋势</em></h3><canvas id="trend"></canvas><div class="cap legend"><b>CPU</b>　<em>RAM</em>　GPU</div></div>
+  <div class="p"><h3>THREADS <em>/ 逻辑处理器</em></h3><canvas id="threads"></canvas><div class="cap" id="proc">—</div></div>
+  <div class="p"><h3>CORE ACTIVITY <em>/ 核心历史</em></h3><canvas id="heat" aria-label="每行一个逻辑处理器，最近 60 秒的使用率，最右为最新值"></canvas><div class="cap legend">过去 60 秒 → 现在　·　每行 1 个逻辑处理器　·　<em>粉色 &gt;80%</em></div></div>
+</section>
+</div>
+<aside id="ctxDialog" hidden aria-label="上下文分析明细">
+  <header><strong>CONTEXT <em>/ 上下文分析</em></strong><button id="ctxClose" aria-label="关闭上下文分析">×</button></header>
+  <div id="ctxTotal"></div><div id="ctxBar"></div>
+  <div id="ctxDetails"></div>
+  <p>最近一次请求 · 百分比以整个窗口为分母。输入量和窗口来自本机日志，分项按可见文本估算。工具项含调用和返回，批量调用归入外层工具。无法单独计量的内容列入未归因。</p>
+</aside>
+<aside id="cpanel" hidden aria-label="控制台">
+  <div class="bar"><strong>CONSOLE <em>/ 调参</em></strong><button id="cClose" aria-label="关闭控制台">×</button></div>
+  <div class="presets"><button data-p="MINE">我的默认</button><button data-p="A">预设 A</button><button data-p="B">预设 B</button><button id="reset">还原当前</button></div>
+  <div class="linkOptions">
+    <label class="switch">负载联动 <small>Codex 近 60 秒输出 70% · 硬件负载 30%</small><input id="cLink" type="checkbox" aria-label="负载联动" aria-describedby="linkRead"></label>
+    <div><span id="linkRead">加快圆环和亮线，提亮光束</span><button id="linkDemo" aria-pressed="false">高负载预览 4 秒</button></div>
+  </div>
+  <div class="body">
+    <details open id="soundOptions"><summary>音乐与音频响应</summary>
+      <label class="switch">背景音乐<input id="hf-music" type="checkbox"></label>
+      <label class="row">音乐音量<input id="hf-volume" type="range" min="0" max="100"><output id="hf-volume-out"></output></label>
+      <label class="switch">音频响应<input id="hf-audioreactive" type="checkbox"></label>
+      <label class="row">响应强度<input id="hf-audioamount" type="range" min="0" max="100"><output id="hf-audioamount-out"></output></label>
+      <label class="switch"><span>单独亮线跟拍 <i id="hf-pulse" aria-hidden="true"></i></span><input id="hf-runnerbeat" type="checkbox"></label>
+      <label class="row">跟拍灵敏度<input id="hf-beatsense" type="range" min="0" max="100"><output id="hf-beatsense-out"></output></label>
+      <label class="row">亮线偏移<input id="hf-beatoffset" type="range" min="-120" max="200" step="5"><output id="hf-beatoffset-out"></output></label>
+      <small id="hf-guide">绿点随亮线闪动。杂拍多就调低灵敏度。负值提前，正值延后。</small>
+      <div class="sound-demo"><button id="hf-play">播放</button><span id="hf-source">等待声音</span><button id="hf-demo">预览 4 秒</button></div>
+      <small>提前需要连续稳定的鼓点。外圈刻度仍跟随原声，静音时亮线恢复原节奏。</small>
+      <p id="soundWarning" hidden>声音设置保存失败</p>
+    </details>
+    <label class="switch">渲染频率<select id="hf-pace"><option value="1">全帧</option><option value="0">自动 · 空闲半帧</option><option value="2">半帧</option><option value="3">三分之一</option></select></label>
+    <small id="autoHint" hidden>有任务、音频响应或打开控制台时全帧，空闲 12 秒后半帧。画面分辨率不变。</small>
+    <label class="row">界面缩放<input id="zoom" type="range" min="100" max="250"><output id="zoomRead"></output></label>
+    <div id="groups"></div>
+    <textarea id="transfer" rows="5" hidden spellcheck="false" placeholder="粘贴 JSON，点击应用"></textarea>
+  </div>
+  <footer><span id="notice" role="status"></span><span id="cStorage" hidden>存储失败，请导出备份</span>
+    <div class="presets"><button id="save">保存为默认</button><button id="export">导出</button><button id="import">导入</button><button id="apply" hidden>应用</button></div>
+  </footer>
+</aside>
+<script src="stage.js"></script>
+<script src="hf-gpu.js"></script>
+<script src="settings.js"></script>
+<script src="hf-track.js"></script>
+<script src="hf-music.js"></script>
+<script src="monitor-ui.js"></script>
+<script src="host.js"></script>
+</body>
+</html>
